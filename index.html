@@ -7,149 +7,100 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📺</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#F3F5F8; --card:#FFFFFF; --ink:#10233F; --muted:#5A6A7F; --line:#D8DEE6;
-  --red:#C8102E; --red-ink:#FFFFFF; --live:#C8102E;
-  --arena:#D9480F; --sk:#1D5BD6; --hrt:#0B7A64; --max:#6E3FC9; --other:#6B7685;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0D1625; --card:#152238; --ink:#E7ECF3; --muted:#9AA9BD; --line:#26354F;
-    --red:#FF4B5C; --live:#FF4B5C; --arena:#FF7A3D; --sk:#5B8DFF; --hrt:#2FC39F; --max:#A47BFF; --other:#8C97A6;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0D1625; --card:#152238; --ink:#E7ECF3; --muted:#9AA9BD; --line:#26354F;
-  --red:#FF4B5C; --live:#FF4B5C; --arena:#FF7A3D; --sk:#5B8DFF; --hrt:#2FC39F; --max:#A47BFF; --other:#8C97A6;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Barlow,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root{color-scheme:light;--paper:#fff;--card:#fff;--ink:#15201a;--muted:#4f5a54;--line:#c9d0cc;--shade:transparent;--red:#c8102e;--gut:max(4vw,16px);--disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#121714;--card:#1a211d;--ink:#eef3f0;--muted:#a9b5ae;--line:#3b4640;--shade:rgba(0,0,0,.2);--red:#ff6674}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.4 Figtree,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--sk);outline-offset:2px}
-
-.checker{height:18px;background:
-  conic-gradient(var(--red) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0/18px 18px}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
-
-header{padding:26px 0 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{font:700 clamp(44px,9vw,72px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;letter-spacing:-.01em}
-.date{font:600 20px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--muted);margin-top:6px}
-.edit{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
-.edit:hover{border-color:var(--ink)}
-
-.notice{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--red);background:var(--card);font-size:15px;color:var(--muted)}
-
-.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:14px 0 12px;border-bottom:1px solid var(--line)}
-.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.row::-webkit-scrollbar{display:none}
-.row + .row{margin-top:10px}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:500;font-size:15px;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip .n{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
-.net{flex:none;border:none;background:none;padding:6px 2px;margin-right:12px;font:600 17px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
-.net[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
-.days{display:flex;gap:6px;margin:18px 0 0}
-.day-tab{flex:1;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 6px;text-align:center;font:600 18px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
-.day-tab small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--muted)}
-.day-tab[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-.day-tab[aria-pressed="true"] small{color:var(--ink)}
-.toggle{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted)}
-.toggle input{accent-color:var(--red);width:16px;height:16px}
-
-.list{margin-top:6px}
-.ev{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
-.time{font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;padding-top:2px}
-.title{font-weight:600;font-size:17px;line-height:1.3}
-.meta{font-size:14px;color:var(--muted);margin-top:2px}
-.cro{font-size:14px;margin-top:3px}
-.cro::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;
-  background:conic-gradient(var(--red) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0/5px 5px;border:1px solid var(--red)}
-.chans{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.ch{font:600 14px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;padding:6px 9px;border-radius:4px;color:#fff;white-space:nowrap}
-.ch.arena{background:var(--arena)} .ch.sk{background:var(--sk)} .ch.hrt{background:var(--hrt)} .ch.max{background:var(--max)} .ch.other{background:var(--other)}
-.ev.past{opacity:.45}
-.badge{display:inline-block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--red-ink);background:var(--live);padding:3px 6px;border-radius:3px;margin-left:8px;vertical-align:2px}
-
-.empty{padding:36px 0;text-align:center;color:var(--muted)}
-.empty strong{display:block;color:var(--ink);font:700 24px/1.2 "Barlow Condensed",sans-serif;margin-bottom:6px}
-
-h2{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:44px 0 4px}
-.sub{color:var(--muted);font-size:15px;margin:0 0 6px}
-.ev .day{font:600 14px/1.1 "Barlow Condensed",sans-serif;color:var(--muted);display:block;margin-bottom:3px}
-.wk .time{font-size:22px}
-
-footer{margin-top:40px;font-size:13px;color:var(--muted)}
-footer a{color:inherit}
-
-/* first-run picker */
-.overlay{position:fixed;inset:0;background:rgba(8,16,30,.55);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+h1,h2,h3,.time{font-family:var(--disp);font-weight:900;line-height:1;margin:0}
+header{padding:calc(24px + env(safe-area-inset-top,0px)) var(--gut) 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:clamp(40px,6vw,60px)}
+.date{margin-top:6px}
+.edit{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600}
+.notice{margin:14px 0 0;padding:12px 14px;background:var(--ink);color:var(--paper);border-radius:4px}
+.days{display:flex;gap:8px;margin-top:18px;max-width:560px}.days:empty{display:none}
+.day-tab{flex:1;min-height:56px;border:2px solid var(--line);background:none;border-radius:4px;font:700 22px/1.05 var(--disp);padding:6px}
+.day-tab small{display:block;font:400 14px/1.2 Figtree,system-ui,sans-serif}
+.day-tab[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.row:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip[aria-pressed="false"]{text-decoration:line-through;border-color:var(--line)}
+.chip .n{margin-left:6px;font-weight:400}
+#netRow{gap:0 20px;margin-top:6px}
+.net{min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted)}
+.net[aria-pressed="true"]{color:var(--ink);border-color:var(--red);font-weight:700}
+.court{--head:clamp(190px,26vw,290px);position:relative;overflow:hidden;background:linear-gradient(var(--shade),var(--shade)),var(--c);color:var(--k);padding:0 var(--gut) 36px}
+.court>svg{position:absolute;right:0;top:0;height:var(--head);width:min(72%,760px)}
+.court>:not(svg){position:relative}
+h2{font-size:clamp(44px,8vw,88px);height:var(--head);display:flex;align-items:flex-end;padding-bottom:20px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:10px}
+.ev{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--card);color:var(--ink);padding:12px 14px;border-radius:4px;min-height:84px}
+.ev.next{cursor:pointer}
+.time{font-size:34px}
+.live .time::after{content:"u tijeku";display:block;font:700 13px/1.2 Figtree,system-ui,sans-serif;margin-top:4px}
+.title{font-weight:700;font-size:17px;line-height:1.25}
+.meta{font-size:14px;color:var(--muted)}
+.cro{font-size:14px;font-weight:700}
+.cro::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:conic-gradient(#c8102e 25%,#fff 0 50%,#c8102e 0 75%,#fff 0) 0 0/5px 5px;border:1px solid #c8102e}
+.right{text-align:right}.chans{font-weight:700;font-size:15px}
+.bell{border:0;background:none;padding:0;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.bell.set{font-weight:700;text-decoration:none}
+details{margin-top:12px}summary{cursor:pointer;padding:12px 0;font-weight:600;width:max-content;max-width:100%}details p{margin:0 0 6px}
+.empty,.none{padding:28px var(--gut)}.empty strong{display:block;font:900 32px/1.1 var(--disp);margin-bottom:6px}
+footer{padding:24px var(--gut) calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}footer a{color:inherit}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .overlay.open{display:flex}
-.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
-@media(min-width:620px){.overlay{align-items:center}.sheet{border-radius:14px}}
-.sheet h3{font:700 32px/1 "Barlow Condensed",sans-serif;margin:0 0 6px}
-.sheet p{margin:0 0 16px;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.tile{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:14px 10px;text-align:left;display:flex;flex-direction:column;gap:6px}
-.tile .ic{font-size:26px;line-height:1}
-.tile .nm{font:600 19px/1 "Barlow Condensed",sans-serif}
-.tile[aria-pressed="true"]{border-color:var(--red);background:var(--card);box-shadow:inset 0 0 0 1px var(--red)}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:580px;border-radius:8px 8px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:hidden auto}
+@media(min-width:620px){.overlay{align-items:center}.sheet{border-radius:8px}}
+.sheet h3{font-size:36px;margin:4px 0 6px}.sheet p{margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.tile{position:relative;overflow:hidden;min-height:92px;padding:10px 12px;border:0;border-radius:4px;background:linear-gradient(var(--shade),var(--shade)),var(--c);color:var(--k);text-align:left;display:flex;flex-direction:column;justify-content:flex-end}
+.tile svg{position:absolute;right:0;top:0;width:75%;height:60%;opacity:.7}
+.tile .nm{position:relative;font:900 24px/1 var(--disp)}.tile .st{position:relative;font-size:14px;margin-top:3px}
+.tile[aria-pressed="false"]{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.tile[aria-pressed="false"] svg{display:none}
+.tile[aria-pressed="true"]::after{content:"✓";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;background:#fff;color:#15201a;font-weight:700;line-height:26px;text-align:center}
 .actions{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap}
-.btn{border:none;border-radius:999px;padding:11px 20px;font-weight:600}
-.btn.primary{background:var(--red);color:#fff}
-.btn.ghost{background:none;border:1px solid var(--line)}
-.ev{cursor:pointer;border-radius:6px}
-.ev:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
-.ev:focus-visible{outline:2px solid var(--sk);outline-offset:2px}
-.bell{margin-left:6px;font-size:14px;vertical-align:1px}
-.lbl{font:600 18px/1 "Barlow Condensed",sans-serif;margin:18px 0 10px}
+.btn{min-height:46px;border:2px solid var(--ink);border-radius:4px;padding:0 18px;font-weight:700;background:none}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lbl{font-weight:700;margin:18px 0 10px}
 .mins{display:flex;gap:8px;flex-wrap:wrap}
-.min-chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:500;font-variant-numeric:tabular-nums}
+.min-chip{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:4px;background:none;font-weight:600}
 .min-chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.custom{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--muted)}
-.custom input{width:76px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
+.custom{display:flex;align-items:center;gap:8px;margin-top:12px}
+.custom input{width:84px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
 .rem-actions{display:grid;gap:8px;margin-top:20px}
-.rem-actions .btn{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;border-radius:10px;padding:12px 16px}
-.rem-actions .btn small{font-weight:400;font-size:13px;opacity:.8}
-.btn.secondary{background:var(--paper);border:1px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.rem-head .chans{flex-direction:row;justify-content:flex-start;margin-top:10px}
-.rem-note{margin:12px 0 0;font-size:14px;color:var(--red)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:10px;font-size:15px;max-width:calc(100% - 32px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.rem-actions .btn{text-align:left;padding:10px 14px}.rem-actions small{display:block;font-weight:400;font-size:14px}
+.rem-note{color:var(--red)}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:4px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
-@media (max-width:420px){.ev{grid-template-columns:52px 1fr;}.chans{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.time{font-size:22px}}
-@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+@media(max-width:480px){.ev{grid-template-columns:66px minmax(0,1fr)}.right{grid-column:2;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}.time{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
-<div class="checker" aria-hidden="true"></div>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Sport na TV</h1>
-      <div class="date" id="dateLine"></div>
-    </div>
+<header>
+  <div class="top">
+    <div><h1>Sport na TV</h1><div class="date" id="dateLine"></div></div>
     <button class="edit" id="editBtn">Moji sportovi</button>
-  </header>
+  </div>
   <div id="notice"></div>
   <div class="days" id="days" role="group" aria-label="Dan"></div>
-
-  <div class="filters">
-    <div class="row" id="sportRow" role="group" aria-label="Sportovi"></div>
-    <div class="row" id="netRow" role="group" aria-label="Kanali"></div>
-    <label class="toggle"><input type="checkbox" id="hidePast"> Sakrij završene prijenose</label>
-  </div>
-
-  <div class="list" id="list"></div>
-
-  <footer>
-    <span id="updated"></span> Izvor: <a href="https://sporter.com.hr/" target="_blank" rel="noopener">sporter.com.hr</a>. Termini se znaju promijeniti, provjeri kod operatera prije utakmice. Sva vremena su po hrvatskom vremenu.
-  </footer>
-</div>
+  <div class="row" id="sportRow" role="group" aria-label="Sportovi"></div>
+  <div class="row" id="netRow" role="group" aria-label="Kanali"></div>
+</header>
+<main id="list"></main>
+<footer>
+  <span id="updated"></span> Izvor: <a href="https://sporter.com.hr/" target="_blank" rel="noopener">sporter.com.hr</a>. Termini se znaju promijeniti, provjeri kod operatera prije utakmice. Sva vremena su po hrvatskom vremenu. „U tijeku” znači da je prijenos počeo u zadnja dva sata.
+</footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
   <div class="sheet">
@@ -176,9 +127,9 @@ footer a{color:inherit}
     <label class="custom">ili upiši: <input type="number" id="remCustom" min="1" max="1440" inputmode="numeric"> min</label>
     <p class="rem-note" id="remNote" hidden></p>
     <div class="rem-actions">
-      <button class="btn primary" id="icsBtn">📅 Dodaj u kalendar<small>Najpouzdanije. Podsjetnik stiže i kad je stranica zatvorena.</small></button>
+      <button class="btn primary" id="icsBtn">Dodaj u kalendar<small>Najpouzdanije. Podsjetnik stiže i kad je stranica zatvorena.</small></button>
       <button class="btn secondary" id="gcalBtn">Google kalendar<small>Vrijeme podsjetnika prema tvojim postavkama u Google kalendaru.</small></button>
-      <button class="btn secondary" id="notifBtn">🔔 Obavijest u pregledniku<small>Radi samo dok je ova stranica otvorena.</small></button>
+      <button class="btn secondary" id="notifBtn">Obavijest u pregledniku<small>Radi samo dok je ova stranica otvorena.</small></button>
       <button class="btn ghost" id="remDel" hidden>Ukloni oznaku podsjetnika</button>
     </div>
     <div class="actions"><button class="btn ghost" id="remClose">Zatvori</button></div>
@@ -188,20 +139,37 @@ footer a{color:inherit}
 
 <script>
 /* Rezervni raspored: koristi se samo ako data/schedule.json nije dostupan. */
-const FALLBACK = {"generated":"2026-10-13T09:10:00+02:00","source":"https://sporter.com.hr/","days":[{"date":"2026-10-13","events":[{"t":"01:00","s":"hokej","title":"New Jersey Devils – Ottawa Senators","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"02:00","s":"hokej","title":"Minnesota Wild – Vegas Golden Knights","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"02:15","s":"ostalo","title":"LA Rams – Buffalo Bills","comp":"NFL (američki nogomet)","cro":"","ch":["Arena Sport 1","DAZN"]},{"t":"06:00","s":"tenis","title":"De Minaur – Khachanov","comp":"ATP Masters Šangaj","cro":"","ch":["Sportklub 2"]},{"t":"06:30","s":"ostalo","title":"Tour of Guangxi, 1. etapa","comp":"Biciklizam","cro":"","ch":["HBO Max"]},{"t":"06:55","s":"tenis","title":"Guo – Cirstea","comp":"WTA 1000 Wuhan","cro":"","ch":["Sportklub HD"]},{"t":"07:45","s":"tenis","title":"Gea – Menšík","comp":"ATP Masters Šangaj","cro":"","ch":["Sportklub 2"]},{"t":"09:45","s":"nogomet","title":"Newcastle Jets – Gamba Osaka","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 3"]},{"t":"10:45","s":"tenis","title":"Li – Osorio","comp":"WTA 1000 Wuhan","cro":"","ch":["Sportklub HD"]},{"t":"12:00","s":"nogomet","title":"Shanghai Port – Daejeon","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 1"]},{"t":"12:00","s":"nogomet","title":"Kyoto – Ratchaburi","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 3"]},{"t":"12:00","s":"nogomet","title":"Pohang Steelers – Johor DT","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 6"]},{"t":"12:00","s":"tenis","title":"Zverev – Bublik","comp":"ATP Masters Šangaj","cro":"","ch":["Sportklub 2"]},{"t":"13:00","s":"tenis","title":"Krueger – Zhang","comp":"WTA 1000 Wuhan","cro":"","ch":["Sportklub HD"]},{"t":"14:15","s":"nogomet","title":"Buriram United – Beijing Guoan","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 1"]},{"t":"14:15","s":"nogomet","title":"Cong An Ha Noi – Kashima","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 3"]},{"t":"15:45","s":"nogomet","title":"East Bengal – Al Shorta","comp":"AFC Liga prvaka 2","cro":"","ch":["Sportklub HD"]},{"t":"15:45","s":"tenis","title":"Pohanková – Wang","comp":"WTA 1000 Wuhan","cro":"","ch":["Sportklub HD","Sportklub 2"]},{"t":"17:30","s":"ostalo","title":"Curling Grand Slam, 1. dan (1. dio)","comp":"Curling","cro":"","ch":["DAZN"]},{"t":"17:45","s":"nogomet","title":"Njemačka – Japan (Ž)","comp":"Prijateljska utakmica","cro":"","ch":["YouTube"]},{"t":"17:50","s":"ostalo","title":"Eneco Tour, prolog","comp":"Biciklizam","cro":"","ch":["Eurosport","HBO Max"]},{"t":"18:00","s":"nogomet","title":"Al-Sadd – Al-Hilal","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 1"]},{"t":"18:00","s":"nogomet","title":"Al Seeb – Al Hussein","comp":"AFC Liga prvaka 2","cro":"","ch":["Sportklub 3"]},{"t":"18:00","s":"kosarka","title":"Lietkabelis – PAOK","comp":"Eurocup","cro":"","ch":["Sportklub 2"]},{"t":"18:00","s":"kosarka","title":"Neptūnas – Bourg","comp":"Eurocup","cro":"","ch":["Sportklub 6"]},{"t":"18:00","s":"kosarka","title":"Zlatibor – Basket Živinice","comp":"ABA liga 2","cro":"","ch":["Arena Sport 5"]},{"t":"18:45","s":"nogomet","title":"Lens – Sporting","comp":"Liga prvaka","cro":"Franjo Ivanović","ch":["Arena Sport 2"]},{"t":"18:45","s":"nogomet","title":"Sabah – Slavia Prag","comp":"Liga prvaka","cro":"","ch":["Arena Sport 4"]},{"t":"18:45","s":"rukomet","title":"Elverum – Nexe","comp":"EHF Europska liga","cro":"Hrvatski klub: Nexe","ch":["Arena Sport 3"]},{"t":"18:45","s":"rukomet","title":"CSM Bucureşti – Izviđač","comp":"EHF Europska liga","cro":"","ch":["Arena Sport 6"]},{"t":"18:45","s":"rukomet","title":"Gummersbach – Eurofarm Rabotnik","comp":"EHF Europska liga","cro":"","ch":["Arena Sport 7"]},{"t":"18:45","s":"rukomet","title":"Mors – Slovan","comp":"EHF Europska liga","cro":"","ch":["Arena Sport 8"]},{"t":"19:00","s":"nogomet","title":"Saarbrücken – Duisburg","comp":"3. Bundesliga","cro":"","ch":["Sportklub HD"]},{"t":"20:00","s":"kosarka","title":"Roma – Balkan Botevgrad","comp":"Eurocup","cro":"","ch":["Sportklub 5"]},{"t":"20:00","s":"kosarka","title":"Alba Berlin – Igokea","comp":"FIBA Liga prvaka","cro":"","ch":["Sportklub 4"]},{"t":"20:00","s":"kosarka","title":"ASVEL – Crvena zvezda","comp":"Euroleague","cro":"","ch":["Sportklub 6"]},{"t":"20:15","s":"nogomet","title":"Al-Ittihad – Shabab Al-Ahli","comp":"AFC Liga prvaka Elite","cro":"","ch":["Sportklub 3"]},{"t":"20:30","s":"kosarka","title":"Partizan – Panathinaikos","comp":"Euroleague","cro":"","ch":["Sportklub 1"]},{"t":"20:30","s":"kosarka","title":"Olimpia Milano – Real Madrid","comp":"Euroleague","cro":"Mario Hezonja","ch":["Sportklub 2"]},{"t":"20:45","s":"rukomet","title":"Sesvete – Bergischer","comp":"EHF Europska liga","cro":"Hrvatski klub: Sesvete","ch":["Arena Sport 2"]},{"t":"21:00","s":"nogomet","title":"Atlético Madrid – Manchester United","comp":"Liga prvaka","cro":"","ch":["Arena Sport 1"]},{"t":"21:00","s":"nogomet","title":"Galatasaray – Barcelona","comp":"Liga prvaka","cro":"Dominik Livaković","ch":["Arena Sport 3"]},{"t":"21:00","s":"nogomet","title":"Inter – Club Brugge","comp":"Liga prvaka","cro":"Petar Sučić","ch":["Arena Sport 5"]},{"t":"21:00","s":"nogomet","title":"Arsenal – Lille","comp":"Liga prvaka","cro":"","ch":["Arena Sport 6"]},{"t":"21:00","s":"nogomet","title":"Viking – Bayern","comp":"Liga prvaka","cro":"Josip Stanišić","ch":["Arena Sport 7"]},{"t":"21:00","s":"nogomet","title":"RB Leipzig – PSV","comp":"Liga prvaka","cro":"Ivan Perišić","ch":["Arena Sport 8"]},{"t":"21:00","s":"kosarka","title":"Valencia – Olympiacos","comp":"Euroleague","cro":"","ch":["Sportklub HD"]},{"t":"21:00","s":"ostalo","title":"Curling Grand Slam, 1. dan (2. dio)","comp":"Curling","cro":"","ch":["DAZN"]}]}]};
+const FALLBACK = {"generated":"2026-12-29T18:39+01:00","source":"https://sporter.com.hr/","days":[{"date":"2026-12-29","events":[{"t":"09:45","s":"ostalo","title":"Slalom","comp":"Dachstein / Gosau Ladies","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"11:15","s":"ostalo","title":"Super G","comp":"Bormio","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"13:00","s":"ostalo","title":"Slalom","comp":"Dachstein / Gosau Ladies","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"13:30","s":"ostalo","title":"Besancon","comp":"UCI Cyclo-Cross World Cup","cro":"","ch":["Eurosport 2 - Balkan","HBO Max"]},{"t":"15:10","s":"hokej","title":"Ilves – Davos","comp":"Spengler Cup","cro":"","ch":["Youtube"]},{"t":"16:00","s":"ostalo","title":"Pojedinačno","comp":"Oberstdorf HS137","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"18:00","s":"kosarka","title":"KK Triglav Kranj – MZT Skopje","comp":"Liga ABA 2","cro":"","ch":["Arena Sport 2"]},{"t":"18:00","s":"kosarka","title":"Virginia – Clemson","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"18:00","s":"borbe","title":"Krzysztof Jotko – Makhmud Muradov","comp":"Oktagon","cro":"","ch":["DAZN"]},{"t":"18:45","s":"kosarka","title":"Fenerbahce – Panathinaikos","comp":"Euroleague","cro":"","ch":["Sportklub 1"]},{"t":"19:00","s":"nogomet","title":"Wrexham – Blackburn","comp":"Championship","cro":"","ch":["Arena Sport 4"]},{"t":"19:00","s":"kosarka","title":"Budućnost – Trento","comp":"Eurocup","cro":"","ch":["Sportklub 6"]},{"t":"19:30","s":"kosarka","title":"JL Bourg – Chemnitz","comp":"Eurocup","cro":"","ch":["Sportklub 4"]},{"t":"20:00","s":"kosarka","title":"Rostock – Tortona","comp":"Eurocup","cro":"","ch":["Sportklub 5"]},{"t":"20:00","s":"kosarka","title":"Sutjeska – Sloboda","comp":"Liga ABA 2","cro":"","ch":["Arena Sport 5"]},{"t":"20:00","s":"kosarka","title":"Hapoel Tel-Aviv – Maccabi Tel Aviv","comp":"Euroleague","cro":"","ch":["Sportklub 2"]},{"t":"20:00","s":"ostalo","title":"East Carolina – South Carolina","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"20:15","s":"hokej","title":"Collegiate Selects – Adler Mannheim","comp":"Spengler Cup","cro":"","ch":["Youtube"]},{"t":"20:30","s":"nogomet","title":"Hull City – Leeds United","comp":"Premier League","cro":"","ch":["Arena Sport 2"]},{"t":"20:30","s":"nogomet","title":"Tottenham – Brighton & Hove Albion","comp":"Premier League","cro":"Luka Vuskovic","ch":["Arena Sport 3"]},{"t":"20:30","s":"kosarka","title":"Baskonia – Valencia","comp":"Euroleague","cro":"","ch":["Sportklub HD"]},{"t":"20:30","s":"rukomet","title":"Hrvatska – Italija","comp":"Međunarodne prijateljske","cro":"Hrvatska reprezentacija","ch":["Voyo"]},{"t":"20:45","s":"kosarka","title":"Partizan – Žalgiris Kaunas","comp":"Euroleague","cro":"","ch":["Sportklub 3"]},{"t":"21:00","s":"kosarka","title":"Real Madrid – Dubai","comp":"Euroleague","cro":"","ch":["Sportklub 1"]},{"t":"21:15","s":"nogomet","title":"Everton – Manchester City","comp":"Premier League","cro":"Mateo Kovacic, Josko Gvardiol","ch":["Arena Sport 1"]},{"t":"21:15","s":"nogomet","title":"Southampton – West Ham United","comp":"Championship","cro":"","ch":["Arena Sport 4"]},{"t":"21:45","s":"nogomet","title":"Benfica – Sporting","comp":"Primeira Liga","cro":"","ch":["Voyo"]},{"t":"23:30","s":"ostalo","title":"Oklahoma State – Clemson","comp":"NCAA FBS","cro":"","ch":["DAZN"]}]},{"date":"2026-12-30","events":[{"t":"00:00","s":"kosarka","title":"Syracuse – Florida State","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"00:00","s":"kosarka","title":"Delaware State – Rutgers","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"00:30","s":"kosarka","title":"Radford – Maryland","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"01:00","s":"kosarka","title":"Indiana Pacers – Los Angeles Clippers","comp":"NBA","cro":"Ivica Zubac","ch":["Sportklub 1"]},{"t":"01:00","s":"kosarka","title":"North Florida – Georgia","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"New York Rangers – Detroit Red Wings","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"Montreal Canadiens – Columbus Blue Jackets","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"Pittsburgh Penguins – Carolina Hurricanes","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"Ottawa Senators – Dallas Stars","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"Tampa Bay Lightning – Nashville Predators","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Penn – Michigan State","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"New Orleans Privateers – Kansas","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Alcorn State – Vanderbilt","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Miami FL – North Carolina State","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Chicago State – Northwestern","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"hokej","title":"Chicago Blackhawks – Vegas Golden Knights","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"02:00","s":"hokej","title":"Calgary Flames – San Jose Sharks","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"02:00","s":"ostalo","title":"Live WWE NXT","comp":"WWE","cro":"","ch":["Netflix"]},{"t":"02:30","s":"kosarka","title":"South Dakota Coyotes – Iowa","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"03:00","s":"hokej","title":"Utah – New Jersey Devils","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"03:00","s":"hokej","title":"Colorado Avalanche – St. Louis Blues","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"03:00","s":"ostalo","title":"Houston – Oregon","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"03:40","s":"hokej","title":"Seattle Kraken – Philadelphia Flyers","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"04:00","s":"kosarka","title":"Alabama – Samford","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"04:00","s":"kosarka","title":"San Diego State – UCLA","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"04:00","s":"hokej","title":"Anaheim Ducks – Toronto Maple Leafs","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"04:30","s":"kosarka","title":"Los Angeles Lakers – Houston Rockets","comp":"NBA","cro":"","ch":["Sportklub 1"]},{"t":"15:10","s":"hokej","title":"POLUFINALE 1","comp":"SPENGLER CUP - Hokej na ledu","cro":"","ch":["Arena Sport 1"]},{"t":"17:30","s":"ostalo","title":"Louisville – Auburn","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"18:00","s":"kosarka","title":"Breogan – Leyma Coruna","comp":"ACB","cro":"Danko Branković","ch":["Sportklub 6"]},{"t":"18:00","s":"kosarka","title":"Bilbao – Forca Lleida","comp":"ACB","cro":"","ch":["Sportklub HD"]},{"t":"18:00","s":"kosarka","title":"Cluj Napoca – Frankfurt","comp":"Eurocup","cro":"","ch":["Sportklub 3"]},{"t":"18:00","s":"kosarka","title":"Podgorica – TFT Skopje","comp":"Liga ABA 2","cro":"","ch":["Arena Sport 1"]},{"t":"18:00","s":"kosarka","title":"Toledo – Michigan","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"18:25","s":"ostalo","title":"Diegem","comp":"Telenet Superprestige veldrijden","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"18:30","s":"kosarka","title":"Cedevita Olimpija – Aris","comp":"Eurocup","cro":"","ch":["Sportklub 2"]},{"t":"18:30","s":"kosarka","title":"Anadolu Efes – Barcelona","comp":"Euroleague","cro":"Dario Sarić","ch":["Sportklub 1"]},{"t":"19:30","s":"kosarka","title":"Basquet Girona – MoraBanc Andorra","comp":"ACB","cro":"","ch":["Sportklub 5"]},{"t":"20:00","s":"kosarka","title":"Basket Napoli – Neptunas","comp":"Eurocup","cro":"","ch":["Sportklub 4"]},{"t":"20:00","s":"kosarka","title":"New Haven Chargers – Nebraska","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"20:00","s":"kosarka","title":"Notre Dame – Stanford","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"20:00","s":"kosarka","title":"Lyon-Villeurbanne – Olympiakos","comp":"Euroleague","cro":"","ch":["Sportklub HD"]},{"t":"20:30","s":"nogomet","title":"Fulham – Arsenal","comp":"Premier League","cro":"","ch":["Arena Sport 1"]},{"t":"20:30","s":"nogomet","title":"Newcastle Utd – Nottingham","comp":"Premier League","cro":"","ch":["Arena Sport 3"]},{"t":"20:30","s":"nogomet","title":"Manchester United – Sunderland","comp":"Premier League","cro":"","ch":["Arena Sport 5"]},{"t":"20:30","s":"nogomet","title":"Crystal Palace – Bournemouth","comp":"Premier League","cro":"","ch":["Arena Sport 7"]},{"t":"20:30","s":"nogomet","title":"Coventry – Brentford","comp":"Premier League","cro":"","ch":["Arena Sport 8"]},{"t":"20:30","s":"kosarka","title":"Virtus Bologna – Olimpia Milano","comp":"Euroleague","cro":"","ch":["Sportklub 3"]},{"t":"20:45","s":"nogomet","title":"Dundee Utd – Celtic","comp":"Premiership","cro":"","ch":["Sportklub 2"]},{"t":"20:45","s":"kosarka","title":"Paris – Crvena zvezda","comp":"Euroleague","cro":"","ch":["Sportklub 1"]},{"t":"21:00","s":"kosarka","title":"Murcia – Joventut Badalona","comp":"ACB","cro":"","ch":["Sportklub 6"]},{"t":"21:00","s":"ostalo","title":"Penn State – Kentucky","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"21:15","s":"nogomet","title":"Aston Villa – Liverpool","comp":"Premier League","cro":"","ch":["Arena Sport 4"]},{"t":"21:15","s":"nogomet","title":"Ipswich – Chelsea","comp":"Premier League","cro":"","ch":["Arena Sport 6"]},{"t":"22:00","s":"kosarka","title":"Oregon – Ohio State","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"22:00","s":"kosarka","title":"North Carolina – California","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"22:00","s":"hokej","title":"New York Islanders – Washington Capitals","comp":"NHL","cro":"","ch":["DAZN"]}]},{"date":"2026-12-31","events":[{"t":"00:00","s":"kosarka","title":"USC – Purdue","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"00:00","s":"kosarka","title":"Providence – St. John's N.Y.","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"01:00","s":"hokej","title":"Florida Panthers – Buffalo Sabres","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:30","s":"kosarka","title":"Duke – Georgia Tech","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"01:30","s":"hokej","title":"Boston Bruins – Edmonton Oilers","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"01:30","s":"ostalo","title":"Miami RedHawks – Utah","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Xavier – Georgetown","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"02:00","s":"kosarka","title":"Colorado State – Wisconsin","comp":"NCAA","cro":"","ch":["DAZN"]},{"t":"03:30","s":"hokej","title":"Vancouver Canucks – Seattle Kraken","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"04:00","s":"hokej","title":"Los Angeles Kings – Toronto Maple Leafs","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"09:30","s":"kosarka","title":"Cairns – New Zealand Breakers","comp":"NBL","cro":"","ch":["Sportklub 1"]},{"t":"12:10","s":"hokej","title":"FINALE","comp":"SPENGLER CUP - Hokej na ledu","cro":"","ch":["Arena Sport 1"]},{"t":"12:10","s":"ostalo","title":"Pojedinačno","comp":"Garmisch-Partenkirchen (Ž)","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"16:15","s":"ostalo","title":"Four Hills | Event 2","comp":"Garmisch-Partenkirchen | Men's HS 142 | Qualifying","cro":"","ch":["Eurosport - Balkan","HBO Max"]},{"t":"18:00","s":"nogomet","title":"Al-Ittihad FC – Al-Taawon","comp":"Saudi Professional League","cro":"","ch":["Sportklub 1"]},{"t":"18:00","s":"ostalo","title":"Florida – Nebraska","comp":"NCAA FBS","cro":"","ch":["DAZN"]},{"t":"20:00","s":"hokej","title":"Ottawa Senators – Pittsburgh Penguins","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"20:00","s":"hokej","title":"Tampa Bay Lightning – Montreal Canadiens","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"20:00","s":"hokej","title":"Detroit Red Wings – Carolina Hurricanes","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"20:00","s":"hokej","title":"Columbus Blue Jackets – Washington Capitals","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"21:00","s":"hokej","title":"Vegas Golden Knights – St. Louis Blues","comp":"NHL","cro":"","ch":["DAZN"]},{"t":"21:45","s":"ostalo","title":"USC – Mississippi","comp":"NCAA FBS","cro":"","ch":["DAZN"]}]}]};
 
 const SPORTS = [
-  {id:"nogomet", name:"Nogomet", ic:"⚽"},
-  {id:"kosarka", name:"Košarka", ic:"🏀"},
-  {id:"rukomet", name:"Rukomet", ic:"🤾"},
-  {id:"tenis", name:"Tenis", ic:"🎾"},
-  {id:"hokej", name:"Hokej", ic:"🏒"},
-  {id:"vaterpolo", name:"Vaterpolo", ic:"🤽"},
-  {id:"odbojka", name:"Odbojka", ic:"🏐"},
-  {id:"motosport", name:"Motošport", ic:"🏎️"},
-  {id:"borbe", name:"MMA i boks", ic:"🥊"},
-  {id:"ostalo", name:"Ostalo", ic:"🎯"}
+  {id:"nogomet", name:"Nogomet"},
+  {id:"kosarka", name:"Košarka"},
+  {id:"rukomet", name:"Rukomet"},
+  {id:"tenis", name:"Tenis"},
+  {id:"hokej", name:"Hokej"},
+  {id:"vaterpolo", name:"Vaterpolo"},
+  {id:"odbojka", name:"Odbojka"},
+  {id:"motosport", name:"Motošport"},
+  {id:"borbe", name:"MMA i boks"},
+  {id:"ostalo", name:"Ostalo"}
 ];
+
+/* Tereni: [podloga, boja teksta, crtež] */
+const L = 'fill="none" stroke="currentColor" stroke-opacity=".75" stroke-width="5"';
+const COURTS = {
+  nogomet:["#187a41","#fff",`<g ${L}><path d="M150 0V400M600 70H430V330H600M600 140H535V260H600M430 145a70 70 0 0 0 0 110"/><circle cx="150" cy="200" r="85"/></g><circle cx="150" cy="200" r="8" fill="currentColor"/>`],
+  kosarka:["#e59a4c","#2b1405",`<path d="M390 125H600V275H390z" fill="#c24a2c"/><g ${L}><path d="M390 125H600V275H390zM600 20H520A190 190 0 0 0 520 380H600M390 125a75 75 0 0 0 0 150M550 165V235"/><circle cx="532" cy="200" r="14"/></g>`],
+  rukomet:["#1763ad","#fff",`<path d="M600 20H560A180 180 0 0 0 560 380H600z" fill="#f4c531"/><g ${L}><path d="M600 20H560A180 180 0 0 0 560 380H600M455 180V220M90 0V400"/><path stroke-dasharray="26 18" d="M600 -60H530A240 260 0 0 0 530 460H600"/></g>`],
+  tenis:["#4a3f95","#fff",`<g ${L}><path d="M40 40H640M40 360H640M40 95H640M40 305H640M40 40V360M250 95V305M250 200H640"/><path stroke-width="10" d="M480 15V385"/></g>`],
+  hokej:["#dcedf5","#10283a",`<g fill="none" stroke-width="10"><path stroke="#c8202f" d="M120 0V400"/><path stroke="#1b55a8" d="M280 0V400"/><g stroke="#c8202f" stroke-width="5"><circle cx="450" cy="110" r="60"/><circle cx="450" cy="300" r="60"/></g></g>`],
+  vaterpolo:["#0a7188","#fff",`<g fill="none" stroke-width="10" stroke-dasharray="22 10"><path stroke="#fff" d="M120 0V400"/><path stroke="#ffd43b" d="M340 0V400"/><path stroke="#ff5a4f" d="M450 0V400"/></g><path ${L} d="M600 130H555V270H600"/>`],
+  odbojka:["#f2bd3d","#2b1d00",`<g ${L}><path d="M60 50H640V350H60zM250 50V350M470 50V350"/><path stroke-width="12" d="M360 15V385"/></g>`],
+  motosport:["#2d3136","#fff",`<g fill="#fff" fill-opacity=".85">${Array.from({length:24},(_,i)=>`<path d="M${380+(i%3)*50+(Math.floor(i/3)%2)*0} ${Math.floor(i/3)*50}h50v50h-50z" fill-opacity="${(i%3+Math.floor(i/3))%2?0:.85}"/>`).join("")}</g><path ${L} stroke-dasharray="50 36" d="M0 200H380M530 200H600"/>`],
+  borbe:["#8f1f2b","#fff",`<g ${L}><path d="M340 20H480L580 120V280L480 380H340L240 280V120z"/><circle cx="410" cy="200" r="62"/><path d="M370 170V230M450 170V230"/></g>`],
+  ostalo:["#a4472f","#fff",`<g ${L}>${[0,55,110,165].map(d=>`<path d="M0 ${30+d}H330A${190-d} ${190-d} 0 0 1 ${520-d} ${220}V400"/>`).join("")}</g>`]
+};
+const courtSvg = id => `<svg viewBox="0 0 600 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${COURTS[id][2]}</svg>`;
+const courtVars = id => `--c:${COURTS[id][0]};--k:${COURTS[id][1]}`;
 const ALL_IDS = SPORTS.map(s => s.id);
 
 const NETS = [
@@ -228,7 +196,6 @@ const store = {
 };
 let mySports = store.get("snt:sports", null);
 let activeNet = store.get("snt:net", "all");
-let hidePast = store.get("snt:hidePast", false);
 const hiddenChip = new Set(store.get("snt:hiddenChip", []));
 let pick = new Set(mySports || ["nogomet","kosarka","rukomet"]);
 let DATA = null, loadError = null, dayIdx = 0;
@@ -247,7 +214,15 @@ const shortDay = iso => new Date(iso+"T12:00:00").toLocaleDateString("hr-HR",{da
 /* ---------- render ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const chBadges = chs => chs.map(c => `<span class="ch ${net(c)}">${esc(c)}</span>`).join("");
+const chBadges = chs => chs.map(esc).join("<br>");
+// mijenja sadržaj samo kad treba i vraća fokus na isti gumb
+function setHtml(id, html){
+  const el = $(id); if(el._h === html) return; el._h = html;
+  const f = document.activeElement, k = el.contains(f) && ["i","s","n","rem"].find(k => k in f.dataset);
+  const v = k && f.dataset[k];
+  el.innerHTML = html;
+  if(k) [...el.querySelectorAll("button")].find(b => b.dataset[k] === v)?.focus({preventScroll:true});
+}
 
 function visibleDays(now){
   // skip days that are already over (e.g. stale data from yesterday)
@@ -274,50 +249,54 @@ function render(){
   $("notice").innerHTML = stale
     ? `<p class="notice">Današnji raspored još nije stigao. Prikazujem zadnje dostupne podatke (${esc(longDate(days[0].date))}).</p>` : "";
 
-  $("days").innerHTML = days.length > 1 ? days.map((d,i) => {
+  setHtml("days", days.length > 1 ? days.map((d,i) => {
     const lbl = d.date === now.date ? "Danas" : d.date === addDays(now.date,1) ? "Sutra"
       : new Date(d.date+"T12:00:00").toLocaleDateString("hr-HR",{weekday:"long"});
     return `<button class="day-tab" data-i="${i}" aria-pressed="${i===dayIdx}">${esc(lbl.charAt(0).toUpperCase()+lbl.slice(1))}<small>${shortDay(d.date)}</small></button>`;
-  }).join("") : "";
+  }).join("") : "");
 
   const sel = new Set(mySports || ALL_IDS);
   const inNet = e => activeNet === "all" || e.ch.some(c => net(c) === activeNet);
   const ev = day.events;
 
-  $("sportRow").innerHTML = SPORTS.filter(s => sel.has(s.id)).map(s => {
+  setHtml("sportRow", SPORTS.filter(s => sel.has(s.id)).map(s => {
     const n = ev.filter(e => e.s === s.id && inNet(e)).length;
-    return `<button class="chip" data-s="${s.id}" aria-pressed="${!hiddenChip.has(s.id)}">${s.ic} ${s.name}<span class="n">${n}</span></button>`;
-  }).join("");
-  $("netRow").innerHTML = NETS.map(n =>
-    `<button class="net" data-n="${n.id}" aria-pressed="${activeNet===n.id}">${n.name}</button>`).join("");
-  $("hidePast").checked = hidePast;
+    if(!n) return "";
+    return `<button class="chip" data-s="${s.id}" aria-pressed="${!hiddenChip.has(s.id)}">${s.name}<span class="n">${n}</span></button>`;
+  }).join(""));
+  setHtml("netRow", NETS.map(n =>
+    `<button class="net" data-n="${n.id}" aria-pressed="${activeNet===n.id}">${n.name}</button>`).join(""));
 
-  const show = new Set([...sel].filter(s => !hiddenChip.has(s)));
-  let items = ev.filter(e => show.has(e.s) && inNet(e)).map(e0 => { const e = {...e0, date: day.date};
+  const show = SPORTS.filter(s => sel.has(s.id) && !hiddenChip.has(s.id));
+  const known = new Set(ALL_IDS);
+  shown = ev.filter(inNet).map(e => {
     const st = toMins(e.t);
-    return {...e, past: isToday && now.mins > st + 120, live: isToday && now.mins >= st && now.mins <= st + 120};
+    const state = day.date < now.date || (isToday && now.mins > st + 120) ? "past" : isToday && now.mins >= st ? "live" : "next";
+    return {...e, s: known.has(e.s) ? e.s : "ostalo", date: day.date, state};
   });
-  if(hidePast) items = items.filter(e => !e.past);
-
-  if(!items.length){
-    const names = SPORTS.filter(s => show.has(s.id)).map(s => s.name.toLowerCase());
-    $("list").innerHTML = `<div class="empty"><strong>Ništa za prikaz</strong>${
-      show.size ? `Nema prijenosa za odabrano (${esc(names.join(", "))})${activeNet!=="all"?" na ovim kanalima":""}. Probaj drugi sport, dan ili sve kanale.` : "Uključi barem jedan sport iznad."}</div>`;
-  } else {
-    shown = items;
-    $("list").innerHTML = items.map((e, idx) => {
-      const sp = SPORTS.find(s => s.id === e.s) || SPORTS[SPORTS.length-1];
-      return `<div class="ev${e.past?" past":""}" data-i="${idx}" role="button" tabindex="0" aria-label="Podsjetnik: ${esc(e.title)}">
-        <div class="time">${esc(e.t)}</div>
-        <div>
-          <div class="title">${esc(e.title)}${e.live?'<span class="badge">UŽIVO</span>':""}${reminders[evId(e)]?'<span class="bell" title="Podsjetnik postavljen">🔔</span>':""}</div>
-          <div class="meta">${sp.ic} ${esc(e.comp || sp.name)}</div>
-          ${e.cro?`<div class="cro">${esc(e.cro)}</div>`:""}
-        </div>
-        <div class="chans">${chBadges(e.ch)}</div>
-      </div>`;
-    }).join("");
-  }
+  const row = e => {
+    const i = shown.indexOf(e), set = reminders[evId(e)];
+    return `<div class="ev ${e.state}" data-i="${i}">
+      <div class="time">${esc(e.t)}</div>
+      <div><div class="title">${esc(e.title)}</div><div class="meta">${esc(e.comp)}</div>${e.cro ? `<div class="cro">${esc(e.cro)}</div>` : ""}</div>
+      <div class="right"><div class="chans">${chBadges(e.ch)}</div>${e.state === "next" ? `<button class="bell${set ? " set" : ""}" data-rem="${i}" aria-label="${set ? "Podsjetnik postavljen" : "Podsjeti me"}: ${esc(e.title)}">${set ? "Podsjetnik ✓" : "Podsjeti me"}</button>` : ""}</div>
+    </div>`;
+  };
+  const without = [];
+  const open = new Set([...$("list").querySelectorAll("details[open]")].map(d => d.dataset.k));
+  const html = show.map(s => {
+    const all = shown.filter(e => e.s === s.id);
+    if(!all.length){ without.push(s.name.toLowerCase()); return ""; }
+    const cur = all.filter(e => e.state !== "past"), past = all.filter(e => e.state === "past");
+    return `<section class="court" style="${courtVars(s.id)}">${courtSvg(s.id)}<h2>${s.name}</h2>
+      ${cur.length ? `<div class="g">${cur.map(row).join("")}</div>` : "<p>Za ovaj dan nema više prijenosa.</p>"}
+      ${past.length ? `<details data-k="${s.id}"${open.has(s.id) ? " open" : ""}><summary>Ranije (${past.length})</summary>${past.map(e => `<p>${esc(e.t)} ${esc(e.title)}, ${e.ch.map(esc).join(", ")}</p>`).join("")}</details>` : ""}
+    </section>`;
+  }).join("");
+  const where = activeNet !== "all" ? " na odabranim kanalima" : "";
+  setHtml("list", html
+    ? html + (without.length ? `<p class="none">Nema prijenosa${where}: ${without.join(", ")}.</p>` : "")
+    : `<div class="empty"><strong>Ništa za prikaz</strong>${show.length ? `Nema prijenosa za odabrane sportove${where}. Probaj drugi dan ili sve kanale.` : "Uključi barem jedan sport iznad."}</div>`);
 
   if(DATA.generated){
     const g = new Date(DATA.generated);
@@ -336,17 +315,15 @@ $("netRow").addEventListener("click", e => {
   const b = e.target.closest(".net"); if(!b) return;
   activeNet = b.dataset.n; store.set("snt:net", activeNet); render();
 });
-$("hidePast").addEventListener("change", e => { hidePast = e.target.checked; store.set("snt:hidePast", hidePast); render(); });
 
 /* ---------- picker ---------- */
-function todayEvents(){ return DATA && DATA.days[0] ? DATA.days[0].events : []; }
+function todayEvents(){ const t = zagrebNow().date, d = DATA && DATA.days.find(d => d.date === t); return d ? d.events : []; }
 function renderTiles(){
   const ev = todayEvents();
   $("tiles").innerHTML = SPORTS.map(s => {
     const n = ev.filter(e => e.s === s.id).length;
-    return `<button class="tile" data-s="${s.id}" aria-pressed="${pick.has(s.id)}">
-      <span class="ic">${s.ic}</span><span class="nm">${s.name}</span>
-      <span class="meta">${DATA ? (n ? n + " danas" : "danas ništa") : ""}</span></button>`;
+    return `<button class="tile" data-s="${s.id}" aria-pressed="${pick.has(s.id)}" style="${courtVars(s.id)}">${courtSvg(s.id)}
+      <span class="nm">${s.name}</span><span class="st">${DATA ? (n ? n + " danas" : "danas ništa") : ""}</span></button>`;
   }).join("");
 }
 function openPicker(){ pick = new Set(mySports || ["nogomet","kosarka","rukomet"]); renderTiles(); $("overlay").classList.add("open"); $("saveBtn").focus(); }
@@ -421,7 +398,7 @@ function openRem(e){
   const sp = SPORTS.find(s => s.id === e.s) || SPORTS[SPORTS.length-1];
   $("remWhen").textContent = `${longDate(e.date)} u ${e.t}`;
   $("remTitle").textContent = e.title;
-  $("remComp").textContent = `${sp.ic} ${e.comp || sp.name}`;
+  $("remComp").textContent = e.comp ? `${sp.name}, ${e.comp}` : sp.name;
   $("remCh").innerHTML = chBadges(e.ch);
   renderMins();
   const started = zagrebToUtc(e.date, e.t).getTime() <= Date.now();
@@ -470,7 +447,7 @@ function fire(id){
   if(r.at > Date.now() + 1000){ schedule(id); return; }
   const body = `Počinje za ${r.min} min na ${r.ch.join(", ")}`;
   try{ if("Notification" in window && Notification.permission === "granted") new Notification(r.title, {body, tag: id}); }catch(err){}
-  toast(`🔔 ${r.title}: ${body.toLowerCase()}`);
+  toast(`${r.title}: ${body.toLowerCase()}`);
   r.fired = true; store.set("snt:reminders", reminders);
 }
 
@@ -518,12 +495,7 @@ $("remOverlay").addEventListener("click", ev => { if(ev.target.id === "remOverla
 document.addEventListener("keydown", ev => { if(ev.key === "Escape" && $("remOverlay").classList.contains("open")) closeRem(); });
 
 $("list").addEventListener("click", ev => {
-  const row = ev.target.closest(".ev[data-i]"); if(row) openRem(shown[+row.dataset.i]);
-});
-$("list").addEventListener("keydown", ev => {
-  if(ev.key !== "Enter" && ev.key !== " ") return;
-  const row = ev.target.closest(".ev[data-i]"); if(!row) return;
-  ev.preventDefault(); openRem(shown[+row.dataset.i]);
+  const row = ev.target.closest(".ev.next"); if(row) openRem(shown[+row.dataset.i]);
 });
 
 // počisti stare podsjetnike i ponovno zakaži aktivne

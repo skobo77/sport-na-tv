@@ -19,7 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, NavigableString
 
 BASE = "https://sporter.com.hr/prijenos-uzivo/"
 SLUGS = ["pon", "uto", "sri", "cet", "pet", "sub", "ned"]  # ponedjeljak = 0
@@ -38,11 +38,23 @@ SPORT_RULES = [
     ("nogomet", "nogomet"), ("košark", "kosarka"), ("rukomet", "rukomet"),
     ("tenis", "tenis"), ("hokej", "hokej"), ("vaterpolo", "vaterpolo"),
     ("odbojk", "odbojka"), ("motošport", "motosport"), ("formula", "motosport"),
-    ("mma", "borbe"), ("boks", "borbe"), ("ufc", "borbe"),
+    ("alpsko", "ostalo"), ("skok", "ostalo"), ("biciklizam", "ostalo"), ("mma", "borbe"), ("boks", "borbe"), ("ufc", "borbe"),
 ]
 
 DAY_HEADER = re.compile(r"(\d{1,2})\.\s*([a-zčćžšđ]+)\s*\|", re.I)
-TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
+TIME_RE = re.compile(r"^(\d{1,2}:\d{2})(\s+Pods\.?)?$")
+NOISE_RE = re.compile(r"^(Pods\.?|Uživo|Uskoro)$", re.I)
+STOP_RE = re.compile(r"blokator oglasa|adblock", re.I)
+SPORT_HEADER = re.compile(r"^(.+?)\s*Prijenosi\s*·\s*\d+", re.I)
+SPORT_NAMES = {"nogomet", "košarka", "rukomet", "tenis", "hokej", "vaterpolo", "odbojka",
+               "motošport", "mma i boks", "golf", "snooker", "pikado", "američki nogomet",
+               "futsal", "biciklizam", "alpsko skijanje", "skokovi", "mma", "squash", "atletika", "zimski sportovi", "ostalo"}
+CHANNEL_RE = re.compile(
+    r"^(Arena Sport (\d+|Fight)|Sportklub (\d+|HD|4K|Fight|Golf|Esports)|MAX ?Sport ?\d|"
+    r"HTV ?\d|HRT ?\d?|HRTi|DAZN|Eurosport( ?\d)?( - Balkan)?|HBO Max|Nova TV|RTL( ?2| Kockica)?|Voyo|"
+    r"SPTV|ZonaSport( ?\d| TV)?|Hajduk (Digital )?TV|EHF TV|Doma TV|Netflix|ProBox TV|YouTube|"
+    r"Arena Sport|Sportklub)$", re.I)
+MAX_LINE = 120
 
 
 def sport_id(text: str) -> str:
@@ -57,103 +69,79 @@ def clean(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def title_from_desc(d: str) -> str:
-    d = clean(d)
-    if " | " in d:
-        d = d.split(" | ")[0]
-    elif ":" in d:
-        d = d.rsplit(":", 1)[1]
-    d = d.split(", ")[0].strip()
-    return re.sub(r"\s+-\s+", " – ", d)
+def nice_title(t: str) -> str:
+    return re.sub(r"\s+[-–]\s+", " – ", clean(t))
 
 
-def finish(ev: dict) -> dict | None:
-    if not ev or not ev["ch"]:
-        return None
-    title = title_from_desc(ev["desc"]) if ev["desc"] else ""
-    if (not title or len(title) > 70) and len(ev["teams"]) >= 2:
-        title = " – ".join(ev["teams"][:2])
-    if not title:
-        title = ev["h6"] or ev["comp"] or "Prijenos"
-    t = ev["t"].zfill(5)
-    return {
-        "t": t,
-        "s": ev["s"],
-        "title": title,
-        "comp": ev["comp"] or "",
-        "cro": ", ".join(dict.fromkeys(ev["cro"])),
-        "ch": list(dict.fromkeys(ev["ch"])),
-    }
+def page_lines(html: str) -> list[str]:
+    """Pretvori stranicu u niz redaka teksta. Neovisno o točnim HTML oznakama."""
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "noscript", "svg"]):
+        tag.decompose()
+    for img in soup.find_all("img"):
+        title = clean(img.get("title", "") or img.get("alt", ""))
+        # stari izgled stranice: kanal je bio slika s opisom "Uživo na X"
+        if title.lower().startswith("uživo na "):
+            img.replace_with(NavigableString("\n" + title[9:] + "\n"))
+        else:
+            img.decompose()
+    text = soup.get_text("\n")
+    return [l for l in (clean(x) for x in text.split("\n")) if l]
 
 
 def parse(html: str, day: dt.date) -> list | None:
     """Vraća listu prijenosa ili None ako stranica nije za traženi dan."""
-    soup = BeautifulSoup(html, "html.parser")
-    started = False
-    date_ok = False
-    sport, comp = "ostalo", ""
-    cur = None
-    events = []
+    lines = page_lines(html)
+    started, date_ok = False, False
+    sport = "ostalo"
+    events, cur = [], None
 
-    for node in soup.body.descendants if soup.body else []:
-        if isinstance(node, NavigableString):
-            if started:
-                txt = node.strip()
-                if TIME_RE.match(txt) and node.parent.name not in ("i", "em", "b", "strong"):
-                    done = finish(cur)
-                    if done:
-                        events.append(done)
-                    cur = {"t": txt, "s": sport, "comp": comp, "teams": [], "cro": [],
-                           "desc": "", "h6": "", "ch": []}
-            continue
-        if not isinstance(node, Tag):
-            continue
+    def push():
+        if cur and cur["ch"]:
+            title = nice_title(cur["info"][0]) if cur["info"] else "Prijenos"
+            comp = cur["info"][1] if len(cur["info"]) > 1 else ""
+            # "Slalom | Bormio" + natjecanje "Bormio" -> naslov "Slalom"
+            if comp and title.endswith(" | " + comp):
+                title = title[: -len(" | " + comp)]
+            # redci: naslov, natjecanje, [hrvatski igrači], opis
+            cro = "Hrvatska reprezentacija" if re.search(r"\bHrvatska\b", title) else ""
+            if len(cur["info"]) >= 4 and not re.search(r"[|:@\d]| - ", cur["info"][2]):
+                cro = cur["info"][2]
+            events.append({
+                "t": cur["t"].zfill(5), "s": cur["s"], "title": title, "comp": comp,
+                "cro": cro,
+                "ch": list(dict.fromkeys(cur["ch"])),
+            })
 
-        name = node.name
-        if name == "h2":
-            m = DAY_HEADER.search(node.get_text(" ", strip=True))
-            if m:
+    for line in lines:
+        if not started:
+            m = DAY_HEADER.search(line)
+            if m and "|" in line:
                 started = True
                 d, mon = int(m.group(1)), MONTHS.get(m.group(2).lower().rstrip("."))
                 date_ok = (d == day.day and mon == day.month)
             continue
-        if not started:
+        if STOP_RE.search(line):
+            break
+        m = SPORT_HEADER.match(line)
+        if m or line.lower() in SPORT_NAMES:
+            push(); cur = None
+            sport = sport_id(m.group(1) if m else line)
             continue
-        if name == "h3":
-            text = clean(node.get_text(" ", strip=True))
-            if "adblock" in text.lower():
-                break
-            done = finish(cur)
-            if done:
-                events.append(done)
-            cur = None
-            sport, comp = sport_id(text), ""
-        elif name == "img":
-            src = node.get("src", "")
-            alt = clean(node.get("alt", ""))
-            title = clean(node.get("title", ""))
-            if "liga-uzivo-tv" in src:
-                comp = alt or title
-                if cur is not None and not cur["ch"]:
-                    cur["comp"] = comp
-            elif cur is not None and title.lower().startswith("uživo na"):
-                cur["ch"].append(clean(title[8:]))
-            elif cur is not None and "momcad" in src and alt:
-                cur["teams"].append(alt)
-        elif cur is not None and name in ("i", "em"):
-            text = clean(node.get_text(" ", strip=True))
-            if len(text) > 3:
-                cur["desc"] = text
-        elif cur is not None and name in ("b", "strong") and not cur["ch"]:
-            text = clean(node.get_text(" ", strip=True))
-            if text and not TIME_RE.match(text) and len(text) < 80:
-                cur["cro"].append(text)
-        elif cur is not None and name == "h6":
-            cur["h6"] = clean(node.get_text(" ", strip=True))
-
-    done = finish(cur)
-    if done:
-        events.append(done)
+        if NOISE_RE.match(line):
+            continue
+        tm = TIME_RE.match(line)
+        if tm:
+            push()
+            cur = {"t": tm.group(1), "s": sport, "info": [], "ch": []}
+            continue
+        if cur is None:
+            continue
+        if CHANNEL_RE.match(line):
+            cur["ch"].append(line)
+        elif not cur["ch"] and len(line) <= MAX_LINE and not line.startswith("Prijenosi"):
+            cur["info"].append(line)
+    push()
 
     if not date_ok:
         return None
@@ -161,8 +149,7 @@ def parse(html: str, day: dt.date) -> list | None:
     for e in events:
         key = (e["t"], e["title"], tuple(e["ch"]))
         if key not in seen:
-            seen.add(key)
-            unique.append(e)
+            seen.add(key); unique.append(e)
     unique.sort(key=lambda e: e["t"])
     return unique
 
