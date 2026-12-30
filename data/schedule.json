@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T12:37+01:00",
+ "generated": "2026-12-30T23:57+01:00",
  "source": "https://sporter.com.hr/",
  "days": [
   {
@@ -58,6 +58,26 @@
     {
      "t": "18:00",
      "s": "kosarka",
+     "title": "Tofas – Slask Wroclaw",
+     "comp": "Eurocup",
+     "cro": "",
+     "ch": [
+      "Sportklub 5"
+     ]
+    },
+    {
+     "t": "18:00",
+     "s": "kosarka",
+     "title": "Rigas Zelli – San Pablo Burgos",
+     "comp": "Eurocup",
+     "cro": "",
+     "ch": [
+      "Sportklub 7"
+     ]
+    },
+    {
+     "t": "18:00",
+     "s": "kosarka",
      "title": "Podgorica – TFT Skopje",
      "comp": "Liga ABA 2",
      "cro": "",
@@ -107,6 +127,16 @@
      ]
     },
     {
+     "t": "19:00",
+     "s": "kosarka",
+     "title": "Ulm – Lietkabelis",
+     "comp": "Eurocup",
+     "cro": "",
+     "ch": [
+      "Sportklub 9"
+     ]
+    },
+    {
      "t": "19:30",
      "s": "kosarka",
      "title": "Basquet Girona – MoraBanc Andorra",
@@ -114,6 +144,26 @@
      "cro": "",
      "ch": [
       "Sportklub 12"
+     ]
+    },
+    {
+     "t": "19:30",
+     "s": "kosarka",
+     "title": "Bosna – BC Roma",
+     "comp": "Eurocup",
+     "cro": "",
+     "ch": [
+      "Sportklub 8"
+     ]
+    },
+    {
+     "t": "20:00",
+     "s": "kosarka",
+     "title": "Hapoel M. Jerusalem – Le Mans",
+     "comp": "Eurocup",
+     "cro": "",
+     "ch": [
+      "Sportklub 10"
      ]
     },
     {
@@ -154,6 +204,16 @@
      "cro": "",
      "ch": [
       "Sportklub 4"
+     ]
+    },
+    {
+     "t": "20:00",
+     "s": "kosarka",
+     "title": "Bayern – Besiktas",
+     "comp": "Euroleague",
+     "cro": "Ante Žižić",
+     "ch": [
+      "Sportklub 5"
      ]
     },
     {
@@ -244,6 +304,16 @@
      "cro": "",
      "ch": [
       "Sportklub 6"
+     ]
+    },
+    {
+     "t": "21:00",
+     "s": "kosarka",
+     "title": "Unicaja – Obradoiro CAB",
+     "comp": "ACB",
+     "cro": "",
+     "ch": [
+      "Sportklub 7"
      ]
     },
     {
@@ -652,6 +722,16 @@
      ]
     },
     {
+     "t": "15:00",
+     "s": "nogomet",
+     "title": "Neom SC – Al Ahli SC",
+     "comp": "Saudi Professional League",
+     "cro": "",
+     "ch": [
+      "Sportklub 1"
+     ]
+    },
+    {
      "t": "16:00",
      "s": "nogomet",
      "title": "Wrexham – Bolton",
@@ -680,6 +760,26 @@
      "ch": [
       "Eurosport - Balkan",
       "HBO Max"
+     ]
+    },
+    {
+     "t": "17:00",
+     "s": "kosarka",
+     "title": "Körfez Basket – Bordo Sportif",
+     "comp": "Süper Ligi",
+     "cro": "",
+     "ch": [
+      "Sportklub 2"
+     ]
+    },
+    {
+     "t": "17:30",
+     "s": "nogomet",
+     "title": "Al-Nassr – Al-Hilal",
+     "comp": "Saudi Professional League",
+     "cro": "Marcelo Brozovic",
+     "ch": [
+      "Sportklub 1"
      ]
     },
     {
