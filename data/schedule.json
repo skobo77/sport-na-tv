@@ -1,70 +1,10 @@
 {
- "generated": "2027-01-02T12:10+01:00",
+ "generated": "2027-01-02T18:14+01:00",
  "source": "https://sporter.com.hr/",
  "days": [
   {
    "date": "2027-01-02",
    "events": [
-    {
-     "t": "02:45",
-     "s": "tenis",
-     "title": "Geoffrey Blancaneaux – Arthur Fery",
-     "comp": "Men's | Singles | Group Stage | United Cup",
-     "cro": "",
-     "ch": [
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "03:45",
-     "s": "ostalo",
-     "title": "Central Districts Stags – Canterbury",
-     "comp": "Super Smash",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "03:45",
-     "s": "ostalo",
-     "title": "Northern Brave – Auckland Aces",
-     "comp": "Super Smash",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "04:15",
-     "s": "ostalo",
-     "title": "Wellington Firebirds – Otago Volts",
-     "comp": "Super Smash",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "05:05",
-     "s": "tenis",
-     "title": "Maria Timofeeva – Jil Belen Teichmann",
-     "comp": "WTA Brisbane",
-     "cro": "",
-     "ch": [
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "08:55",
-     "s": "tenis",
-     "title": "Jiri Lehecka – Stefanos Tsitsipas",
-     "comp": "Men's | Singles | Group Stage | United Cup",
-     "cro": "",
-     "ch": [
-      "HBO Max"
-     ]
-    },
     {
      "t": "09:44",
      "s": "ostalo",
@@ -73,6 +13,16 @@
      "cro": "",
      "ch": [
       "Eurosport - Balkan",
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "09:45",
+     "s": "tenis",
+     "title": "Jiri Lehecka – Stefanos Tsitsipas",
+     "comp": "Men's | Singles | Group Stage | United Cup",
+     "cro": "",
+     "ch": [
       "HBO Max"
      ]
     },
@@ -105,16 +55,6 @@
      "cro": "",
      "ch": [
       "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "11:45",
-     "s": "tenis",
-     "title": "Ben Shelton – Aleksandr Shevchenko",
-     "comp": "Men | Singles | Group Stage | United Cup",
-     "cro": "",
-     "ch": [
       "HBO Max"
      ]
     },
