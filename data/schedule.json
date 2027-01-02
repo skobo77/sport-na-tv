@@ -1,315 +1,15 @@
 {
- "generated": "2027-01-01T19:41+01:00",
+ "generated": "2027-01-02T12:10+01:00",
  "source": "https://sporter.com.hr/",
  "days": [
-  {
-   "date": "2027-01-01",
-   "events": [
-    {
-     "t": "10:00",
-     "s": "tenis",
-     "title": "Poljska – Švicarska",
-     "comp": "United Cup",
-     "cro": "",
-     "ch": [
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "11:40",
-     "s": "ostalo",
-     "title": "Les Rousses | Classic Sprint",
-     "comp": "World Cup | Qualifying",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "13:30",
-     "s": "nogomet",
-     "title": "Millwall – Wolverhampton Wanderers",
-     "comp": "Championship",
-     "cro": "",
-     "ch": [
-      "Arena Sport 1"
-     ]
-    },
-    {
-     "t": "13:40",
-     "s": "ostalo",
-     "title": "X2O Badkamers Trofee | Baal",
-     "comp": "Women",
-     "cro": "",
-     "ch": [
-      "Eurosport 2 - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "13:50",
-     "s": "ostalo",
-     "title": "Alan Soutar – Joyce Ryan",
-     "comp": "Svjetsko prvenstvo u pikadu",
-     "cro": "",
-     "ch": [
-      "Voyo"
-     ]
-    },
-    {
-     "t": "14:05",
-     "s": "ostalo",
-     "title": "Les Rousses | Classic Sprint",
-     "comp": "World Cup",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "15:00",
-     "s": "nogomet",
-     "title": "Neom SC – Al Ahli SC",
-     "comp": "Saudi Professional League",
-     "cro": "",
-     "ch": [
-      "Sportklub 1"
-     ]
-    },
-    {
-     "t": "16:00",
-     "s": "nogomet",
-     "title": "Wrexham – Bolton",
-     "comp": "Championship",
-     "cro": "",
-     "ch": [
-      "Arena Sport 1"
-     ]
-    },
-    {
-     "t": "16:00",
-     "s": "nogomet",
-     "title": "Accrington – Shrewsbury",
-     "comp": "League Two",
-     "cro": "",
-     "ch": [
-      "Arena Sport 2"
-     ]
-    },
-    {
-     "t": "16:00",
-     "s": "ostalo",
-     "title": "Pojedinačno",
-     "comp": "Garmisch-Partenkirchen HS142",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "17:00",
-     "s": "kosarka",
-     "title": "Körfez Basket – Bordo Sportif",
-     "comp": "Süper Ligi",
-     "cro": "",
-     "ch": [
-      "Sportklub 2"
-     ]
-    },
-    {
-     "t": "17:30",
-     "s": "nogomet",
-     "title": "Al-Nassr – Al-Hilal",
-     "comp": "Saudi Professional League",
-     "cro": "Marcelo Brozovic",
-     "ch": [
-      "Sportklub 1"
-     ]
-    },
-    {
-     "t": "18:00",
-     "s": "ostalo",
-     "title": "Iowa – Notre Dame",
-     "comp": "NCAA FBS",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "18:30",
-     "s": "nogomet",
-     "title": "Burnley – Sheffield Utd",
-     "comp": "Championship",
-     "cro": "",
-     "ch": [
-      "Arena Sport 1"
-     ]
-    },
-    {
-     "t": "20:00",
-     "s": "hokej",
-     "title": "Nashville Predators – Florida Panthers",
-     "comp": "NHL",
-     "cro": "",
-     "ch": [
-      "DAZN",
-      "Arena Sport 2"
-     ]
-    },
-    {
-     "t": "20:15",
-     "s": "ostalo",
-     "title": "Luke Humphries – Gilding Andrew",
-     "comp": "Svjetsko prvenstvo u pikadu",
-     "cro": "",
-     "ch": [
-      "Voyo"
-     ]
-    },
-    {
-     "t": "21:00",
-     "s": "nogomet",
-     "title": "Leeds United – Everton",
-     "comp": "Premier League",
-     "cro": "",
-     "ch": [
-      "Arena Sport 1"
-     ]
-    },
-    {
-     "t": "21:00",
-     "s": "hokej",
-     "title": "Chicago Blackhawks – Boston Bruins",
-     "comp": "NHL",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "22:00",
-     "s": "hokej",
-     "title": "Anaheim Ducks – New Jersey Devils",
-     "comp": "NHL",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "22:00",
-     "s": "hokej",
-     "title": "San Jose Sharks – Philadelphia Flyers",
-     "comp": "NHL",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "22:00",
-     "s": "ostalo",
-     "title": "Brigham Young – Georgia",
-     "comp": "NCAA FBS",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    }
-   ]
-  },
   {
    "date": "2027-01-02",
    "events": [
     {
-     "t": "00:00",
-     "s": "hokej",
-     "title": "Pittsburgh Penguins – Minnesota Wild",
-     "comp": "NHL",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "00:00",
-     "s": "ostalo",
-     "title": "Central Hinds (Ž) – Canterbury Magicians (Ž)",
-     "comp": "Super Smash (Ž)",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "00:00",
-     "s": "ostalo",
-     "title": "Northern Brave (Ž) – Auckland Hearts (Ž)",
-     "comp": "Super Smash (Ž)",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "00:30",
+     "t": "02:45",
      "s": "tenis",
-     "title": "Francuska – Velika Britanija",
-     "comp": "United Cup",
-     "cro": "",
-     "ch": [
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "00:30",
-     "s": "ostalo",
-     "title": "Wellington Blaze (Ž) – Otago Sparks (Ž)",
-     "comp": "Super Smash (Ž)",
-     "cro": "",
-     "ch": [
-      "Youtube"
-     ]
-    },
-    {
-     "t": "02:00",
-     "s": "ostalo",
-     "title": "Texas – Wake Forest",
-     "comp": "NCAA FBS",
-     "cro": "",
-     "ch": [
-      "DAZN"
-     ]
-    },
-    {
-     "t": "02:00",
-     "s": "ostalo",
-     "title": "Live WWE SmackDown",
-     "comp": "WWE",
-     "cro": "",
-     "ch": [
-      "Netflix"
-     ]
-    },
-    {
-     "t": "02:30",
-     "s": "kosarka",
-     "title": "Houston Rockets – Dallas Mavericks",
-     "comp": "NBA",
-     "cro": "",
-     "ch": [
-      "Sportklub 1"
-     ]
-    },
-    {
-     "t": "03:00",
-     "s": "tenis",
-     "title": "Italija – Danska",
-     "comp": "United Cup",
+     "title": "Geoffrey Blancaneaux – Arthur Fery",
+     "comp": "Men's | Singles | Group Stage | United Cup",
      "cro": "",
      "ch": [
       "HBO Max"
@@ -346,33 +46,33 @@
      ]
     },
     {
-     "t": "07:30",
+     "t": "05:05",
      "s": "tenis",
-     "title": "Češka – Grčka",
-     "comp": "United Cup",
+     "title": "Maria Timofeeva – Jil Belen Teichmann",
+     "comp": "WTA Brisbane",
      "cro": "",
      "ch": [
       "HBO Max"
      ]
     },
     {
-     "t": "09:45",
+     "t": "08:55",
+     "s": "tenis",
+     "title": "Jiri Lehecka – Stefanos Tsitsipas",
+     "comp": "Men's | Singles | Group Stage | United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "09:44",
      "s": "ostalo",
      "title": "Veleslalom",
      "comp": "Kranjska Gora",
      "cro": "",
      "ch": [
       "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
-     "t": "10:00",
-     "s": "tenis",
-     "title": "SAD – Kazahstan",
-     "comp": "United Cup",
-     "cro": "",
-     "ch": [
       "HBO Max"
      ]
     },
@@ -388,17 +88,6 @@
      ]
     },
     {
-     "t": "10:25",
-     "s": "ostalo",
-     "title": "Pokljuka | Men's Sprint",
-     "comp": "World Cup | Training",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
-     ]
-    },
-    {
      "t": "11:00",
      "s": "kosarka",
      "title": "Esenler Erokspor – Denizli Basket",
@@ -406,6 +95,27 @@
      "cro": "",
      "ch": [
       "Sportklub 1"
+     ]
+    },
+    {
+     "t": "11:14",
+     "s": "ostalo",
+     "title": "Muškarci 4x7.5 km Štafeta",
+     "comp": "IBU World Cup Pokljuka",
+     "cro": "",
+     "ch": [
+      "Eurosport - Balkan",
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "11:45",
+     "s": "tenis",
+     "title": "Ben Shelton – Aleksandr Shevchenko",
+     "comp": "Men | Singles | Group Stage | United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
      ]
     },
     {
@@ -429,7 +139,7 @@
      ]
     },
     {
-     "t": "12:45",
+     "t": "12:44",
      "s": "ostalo",
      "title": "Veleslalom",
      "comp": "Kranjska Gora",
@@ -447,17 +157,6 @@
      "cro": "",
      "ch": [
       "DAZN"
-     ]
-    },
-    {
-     "t": "13:15",
-     "s": "ostalo",
-     "title": "Pokljuka | Women's Sprint",
-     "comp": "World Cup | Training",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
      ]
     },
     {
@@ -488,6 +187,17 @@
      "cro": "",
      "ch": [
       "Sportklub 2"
+     ]
+    },
+    {
+     "t": "13:59",
+     "s": "ostalo",
+     "title": "Žene 4x6 km štafeta",
+     "comp": "IBU World Cup Pokljuka",
+     "cro": "",
+     "ch": [
+      "Eurosport - Balkan",
+      "HBO Max"
      ]
     },
     {
@@ -777,7 +487,7 @@
     {
      "t": "18:00",
      "s": "kosarka",
-     "title": "Texas Tech – Cincinnati",
+     "title": "Cincinnati – Texas Tech",
      "comp": "NCAA",
      "cro": "",
      "ch": [
@@ -871,8 +581,8 @@
      "comp": "NHL",
      "cro": "",
      "ch": [
-      "DAZN",
-      "Arena Sport 3"
+      "Arena Sport 3",
+      "DAZN"
      ]
     },
     {
@@ -908,7 +618,7 @@
     {
      "t": "20:00",
      "s": "kosarka",
-     "title": "Washington – Michigan",
+     "title": "Michigan – Washington",
      "comp": "NCAA",
      "cro": "",
      "ch": [
@@ -918,7 +628,7 @@
     {
      "t": "20:00",
      "s": "kosarka",
-     "title": "USC – Indiana",
+     "title": "Indiana – USC",
      "comp": "NCAA",
      "cro": "",
      "ch": [
@@ -972,7 +682,8 @@
      "comp": "La Liga",
      "cro": "Dominik Livakovic",
      "ch": [
-      "Sportklub 1"
+      "Sportklub 1",
+      "Youtube"
      ]
     },
     {
@@ -1068,7 +779,7 @@
     {
      "t": "21:45",
      "s": "kosarka",
-     "title": "Michigan State – Nebraska",
+     "title": "Nebraska – Michigan State",
      "comp": "NCAA",
      "cro": "",
      "ch": [
@@ -1083,11 +794,21 @@
     {
      "t": "00:00",
      "s": "kosarka",
-     "title": "UCLA – Maryland",
+     "title": "Maryland – UCLA",
      "comp": "NCAA",
      "cro": "",
      "ch": [
       "DAZN"
+     ]
+    },
+    {
+     "t": "00:20",
+     "s": "tenis",
+     "title": "Alexander Blockx – Tomás Martín Etcheverry",
+     "comp": "Men | Singles | Group Stage | United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
      ]
     },
     {
@@ -1203,7 +924,7 @@
     {
      "t": "02:00",
      "s": "kosarka",
-     "title": "New Mexico – UTEP",
+     "title": "Texas-El Paso – New Mexico",
      "comp": "NCAA",
      "cro": "",
      "ch": [
@@ -1229,6 +950,16 @@
      "cro": "",
      "ch": [
       "DAZN"
+     ]
+    },
+    {
+     "t": "02:50",
+     "s": "tenis",
+     "title": "Elise Mertens – Solana Sierra",
+     "comp": "Women | Singles | Group Stage | United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
      ]
     },
     {
@@ -1324,10 +1055,10 @@
      ]
     },
     {
-     "t": "10:50",
+     "t": "10:40",
      "s": "ostalo",
-     "title": "Muškarci 10 km Sprint",
-     "comp": "IBU World Cup Pokljuka",
+     "title": "Pokljuka | Men's Sprint",
+     "comp": "World Cup | Training",
      "cro": "",
      "ch": [
       "Eurosport - Balkan",
@@ -1341,7 +1072,8 @@
      "comp": "Süper Ligi",
      "cro": "Ante Žižić",
      "ch": [
-      "Sportklub 3"
+      "Sportklub 3",
+      "Youtube"
      ]
     },
     {
@@ -1415,7 +1147,7 @@
      ]
     },
     {
-     "t": "12:55",
+     "t": "12:50",
      "s": "ostalo",
      "title": "Slalom",
      "comp": "Kranjska Gora",
@@ -1457,6 +1189,17 @@
      ]
     },
     {
+     "t": "13:20",
+     "s": "ostalo",
+     "title": "Pokljuka | Women's Sprint",
+     "comp": "World Cup | Training",
+     "cro": "",
+     "ch": [
+      "Eurosport - Balkan",
+      "HBO Max"
+     ]
+    },
+    {
      "t": "13:30",
      "s": "kosarka",
      "title": "Anadolu Efes – Pinar Karsiyaka",
@@ -1484,17 +1227,6 @@
      "cro": "",
      "ch": [
       "DAZN"
-     ]
-    },
-    {
-     "t": "14:00",
-     "s": "ostalo",
-     "title": "Žene 7.5 km Sprint",
-     "comp": "IBU World Cup Pokljuka",
-     "cro": "",
-     "ch": [
-      "Eurosport - Balkan",
-      "HBO Max"
      ]
     },
     {
@@ -1871,6 +1603,16 @@
      ]
     },
     {
+     "t": "21:00",
+     "s": "ostalo",
+     "title": "SP u pikadu 2026./2027. – finale",
+     "comp": "Na kanalu ZonaSport TV",
+     "cro": "",
+     "ch": [
+      "Voyo"
+     ]
+    },
+    {
      "t": "22:00",
      "s": "kosarka",
      "title": "Washington State – Fresno State",
@@ -1908,6 +1650,235 @@
      "cro": "",
      "ch": [
       "Youtube"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "events": [
+    {
+     "t": "00:00",
+     "s": "hokej",
+     "title": "New York Rangers – Columbus Blue Jackets",
+     "comp": "NHL",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "00:30",
+     "s": "tenis",
+     "title": "Češka – Mađarska",
+     "comp": "United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "00:40",
+     "s": "ostalo",
+     "title": "Auckland Hearts (Ž) – Central Hinds (Ž)",
+     "comp": "Super Smash (Ž)",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "01:00",
+     "s": "kosarka",
+     "title": "Toronto Raptors – Los Angeles Lakers",
+     "comp": "NBA",
+     "cro": "",
+     "ch": [
+      "Sportklub 3"
+     ]
+    },
+    {
+     "t": "01:00",
+     "s": "hokej",
+     "title": "St. Louis Blues – Calgary Flames",
+     "comp": "NHL",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "01:30",
+     "s": "kosarka",
+     "title": "Minnesota – Northwestern",
+     "comp": "NCAA",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "02:00",
+     "s": "tenis",
+     "title": "Tenis: WTA 500 + ATP 250 Brisbane & WTA 250 Auckland",
+     "comp": "ATP Brisbane",
+     "cro": "",
+     "ch": [
+      "Sportklub 5",
+      "Sportklub 4",
+      "Sportklub 2"
+     ]
+    },
+    {
+     "t": "02:00",
+     "s": "hokej",
+     "title": "Seattle Kraken – Vancouver Canucks",
+     "comp": "NHL",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "02:00",
+     "s": "hokej",
+     "title": "Anaheim Ducks – Philadelphia Flyers",
+     "comp": "NHL",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "02:00",
+     "s": "ostalo",
+     "title": "Canterbury Magicians (Ž) – Otago Sparks (Ž)",
+     "comp": "Super Smash (Ž)",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "03:00",
+     "s": "tenis",
+     "title": "Poljska – Njemačka",
+     "comp": "United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "03:00",
+     "s": "ostalo",
+     "title": "Wellington Firebirds – Northern Brave",
+     "comp": "Super Smash",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "04:25",
+     "s": "ostalo",
+     "title": "Auckland Aces – Central Districts Stags",
+     "comp": "Super Smash",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "05:45",
+     "s": "ostalo",
+     "title": "Canterbury – Otago Volts",
+     "comp": "Super Smash",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "07:30",
+     "s": "tenis",
+     "title": "Španjolska – Argentina",
+     "comp": "United Cup",
+     "cro": "",
+     "ch": [
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "10:00",
+     "s": "tenis",
+     "title": "SAD – Hrvatska",
+     "comp": "United Cup",
+     "cro": "Hrvatska reprezentacija",
+     "ch": [
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "12:00",
+     "s": "ostalo",
+     "title": "Championship League Snooker Invitational Group 3- Mattioli Arena, Leicester",
+     "comp": "World Snooker - YouTube",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "17:30",
+     "s": "ostalo",
+     "title": "Championship League Snooker Invitational Group 3- Mattioli Arena, Leicester",
+     "comp": "World Snooker - YouTube",
+     "cro": "",
+     "ch": [
+      "Youtube"
+     ]
+    },
+    {
+     "t": "17:30",
+     "s": "ostalo",
+     "title": "Veleslalom",
+     "comp": "Flachau (Ž)",
+     "cro": "",
+     "ch": [
+      "Eurosport - Balkan",
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "19:00",
+     "s": "nogomet",
+     "title": "Leganes – Celta Vigo B",
+     "comp": "LaLiga 1 2 3",
+     "cro": "",
+     "ch": [
+      "DAZN"
+     ]
+    },
+    {
+     "t": "20:30",
+     "s": "ostalo",
+     "title": "Veleslalom",
+     "comp": "Flachau (Ž)",
+     "cro": "",
+     "ch": [
+      "Eurosport - Balkan",
+      "HBO Max"
+     ]
+    },
+    {
+     "t": "21:00",
+     "s": "nogomet",
+     "title": "Eldense – Ceuta",
+     "comp": "LaLiga 1 2 3",
+     "cro": "",
+     "ch": [
+      "DAZN"
      ]
     }
    ]
